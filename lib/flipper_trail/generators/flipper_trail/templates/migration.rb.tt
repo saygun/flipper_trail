@@ -1,0 +1,20 @@
+# frozen_string_literal: true
+
+class CreateFlipperTrailEntries < ActiveRecord::Migration[<%= ActiveRecord::Migration.current_version %>]
+  def change
+    create_table :flipper_trail_entries do |t|
+      t.string :feature_name, null: false
+      t.string :operation, null: false
+      t.string :gate_name
+      t.json :before_state
+      t.json :after_state
+      t.string :actor_type
+      t.string :actor_id
+      t.string :actor_label
+      t.datetime :created_at, null: false
+    end
+
+    add_index :flipper_trail_entries, %i[feature_name created_at]
+    add_index :flipper_trail_entries, :created_at
+  end
+end

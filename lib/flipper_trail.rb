@@ -44,3 +44,5 @@ module FlipperTrail
     end
   end
 end
+
+require "flipper_trail/railtie" if defined?(::Rails::Railtie)

@@ -1,0 +1,26 @@
+# frozen_string_literal: true
+
+FlipperTrail.configure do |config|
+  config.storage = :active_record # or :mongoid
+  # config.actor_resolver       = -> { Current.user } # MUST be zero-arity (runs off-request too)
+  # config.system_actor         = { type: "system", id: nil, label: "system" }
+  # config.ignored_features     = []
+  # config.raise_on_audit_error = false # true = a failing audit write aborts the flag write
+  # config.on_error             = ->(error, entry) { Rails.logger.error("[flipper_trail] #{error.message}") }
+end
+
+# Wrap the FlipperTrail decorator around your real Flipper adapter, e.g.:
+#
+#   require "flipper/adapters/active_record"
+#
+#   Flipper.configure do |config|
+#     config.adapter { FlipperTrail::Adapter.new(Flipper::Adapters::ActiveRecord.new) }
+#   end
+#
+# Capture the acting user per request (e.g. in ApplicationController):
+#
+#   before_action { FlipperTrail::Current.actor = current_user }
+#
+# In front of a mounted Flipper::UI, insert the middleware so UI toggles are attributed:
+#
+#   config.middleware.use FlipperTrail::Middleware, resolver: ->(env) { ... }
