@@ -6,6 +6,7 @@ require "flipper_trail/current"
 require "flipper_trail/actor"
 require "flipper_trail/entry"
 require "flipper_trail/recorder"
+require "flipper_trail/adapter"
 
 module FlipperTrail
   class << self
