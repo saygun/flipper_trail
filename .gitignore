@@ -4,6 +4,8 @@
 /tmp/
 /docs/
 /coverage/
+/doc/
+/.yardoc/
 *.gem
 Gemfile.lock
 .DS_Store

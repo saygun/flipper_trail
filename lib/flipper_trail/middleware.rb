@@ -3,12 +3,26 @@
 require 'flipper_trail/current'
 
 module FlipperTrail
+  # Rack middleware that resolves the current actor for the duration of a request
+  # and stores it on {Current}, so flag changes during that request are attributed
+  # to it.
+  #
+  # @example Insert into a Rails app
+  #   config.middleware.use FlipperTrail::Middleware, resolver: ->(env) { env["warden"].user }
   class Middleware
+    # @param app [#call] the next Rack app in the stack
+    # @param resolver [#call, nil] resolves the request's actor; may take the
+    #   Rack env (called with it) or take no arguments (called zero-arity). When
+    #   nil, falls back to the configured `actor_resolver`.
     def initialize(app, resolver: nil)
       @app = app
       @resolver = resolver
     end
 
+    # Sets the resolved actor on {Current} for the wrapped request.
+    #
+    # @param env [Hash] the Rack environment
+    # @return [Array(Integer, Hash, #each)] the Rack response
     def call(env)
       Current.set(actor: resolve(env)) { @app.call(env) }
     end

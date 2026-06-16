@@ -4,9 +4,20 @@ require 'set'
 require 'flipper'
 
 module FlipperTrail
+  # A Flipper adapter decorator that captures the before/after state of every
+  # write (add, remove, clear, enable, disable) and records it as an audit entry.
+  # Reads and bulk operations pass straight through unaudited.
+  #
+  # @example Wrap your Flipper adapter
+  #   Flipper.configure do |config|
+  #     config.adapter { FlipperTrail::Adapter.new(Flipper::Adapters::ActiveRecord.new) }
+  #   end
   class Adapter
     include ::Flipper::Adapter
 
+    # @param adapter [Flipper::Adapter] the underlying adapter to decorate
+    # @param recorder [Recorder, nil] the recorder to use; defaults to
+    #   {FlipperTrail.recorder} when nil
     def initialize(adapter, recorder: nil)
       @adapter = adapter
       @recorder = recorder
