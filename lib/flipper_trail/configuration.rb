@@ -3,9 +3,17 @@
 module FlipperTrail
   # Holds the global settings for the gem. Mutate it through {FlipperTrail.configure}.
   class Configuration
+    # Maps a wrapped Flipper adapter's class name to the audit store it implies.
+    INFERRED_STORAGE = {
+      'Flipper::Adapters::ActiveRecord' => :active_record,
+      'Flipper::Adapters::Mongo' => :mongoid
+    }.freeze
+
     # @!attribute [rw] storage
-    #   The storage backend: `:active_record`, `:mongoid`, or any object that
-    #   responds to `#record` and `#query`.
+    #   The audit store. Defaults to `:auto`, which is inferred from the Flipper
+    #   adapter you wrap (`ActiveRecord` → `:active_record`, `Mongo` → `:mongoid`).
+    #   Set it to `:active_record`, `:mongoid`, or any object responding to
+    #   `#record`/`#query` to override the inference.
     #   @return [Symbol, #record]
     # @!attribute [rw] actor_resolver
     #   A **zero-arity** callable returning the current actor when none is set on
@@ -31,22 +39,47 @@ module FlipperTrail
                   :on_error, :raise_on_audit_error
 
     def initialize
-      @storage = :active_record
+      @storage = :auto
       @actor_resolver = nil
       @system_actor = { type: 'system', id: nil, label: 'system' }
       @ignored_features = []
       @on_error = nil
       @raise_on_audit_error = false
+      @inferred_storage = nil
+    end
+
+    # Records the audit store implied by a wrapped Flipper adapter. Used only when
+    # `storage` is left as :auto; an explicit `storage` always takes precedence.
+    # @api private
+    def infer_storage_from(adapter)
+      return unless storage == :auto
+
+      @inferred_storage = INFERRED_STORAGE.fetch(adapter.class.name, :unknown)
     end
 
     def storage_backend
-      @storage_backend ||= build_storage_backend
+      @storage_backend ||= build_storage_backend(resolved_storage)
     end
 
     private
 
-    def build_storage_backend
-      case storage
+    def resolved_storage
+      return storage unless storage == :auto
+
+      case @inferred_storage
+      when nil
+        :active_record
+      when :unknown
+        raise ArgumentError,
+              'FlipperTrail could not infer an audit store from the wrapped Flipper adapter. ' \
+              'Set it explicitly, e.g. FlipperTrail.configure { |c| c.storage = :active_record } (or :mongoid).'
+      else
+        @inferred_storage
+      end
+    end
+
+    def build_storage_backend(store)
+      case store
       when :active_record
         require 'flipper_trail/storage/active_record'
         Storage::ActiveRecord.new
@@ -54,9 +87,9 @@ module FlipperTrail
         require 'flipper_trail/storage/mongoid'
         Storage::Mongoid.new
       else
-        return storage if storage.respond_to?(:record)
+        return store if store.respond_to?(:record)
 
-        raise ArgumentError, "Unknown FlipperTrail storage: #{storage.inspect}"
+        raise ArgumentError, "Unknown FlipperTrail storage: #{store.inspect}"
       end
     end
   end

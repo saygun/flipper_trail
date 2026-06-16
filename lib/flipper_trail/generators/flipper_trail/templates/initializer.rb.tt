@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 FlipperTrail.configure do |config|
-  config.storage = :active_record # or :mongoid
+  # config.storage = :active_record # optional — inferred from the Flipper adapter you wrap; set to override
   # config.actor_resolver       = -> { Current.user } # MUST be zero-arity (runs off-request too)
   # config.system_actor         = { type: "system", id: nil, label: "system" }
   # config.ignored_features     = []

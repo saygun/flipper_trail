@@ -21,6 +21,7 @@ module FlipperTrail
     def initialize(adapter, recorder: nil)
       @adapter = adapter
       @recorder = recorder
+      FlipperTrail.configuration.infer_storage_from(adapter)
     end
 
     # Public reader so Flipper::Adapter#adapter_stack recurses into us (matches Flipper's own Wrapper/Memoizable).

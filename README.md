@@ -34,7 +34,7 @@ Flipper.configure do |config|
 end
 ```
 
-(`FlipperTrail.wrap(x)` is shorthand for `FlipperTrail::Adapter.new(x)`.)
+(`FlipperTrail.wrap(x)` is shorthand for `FlipperTrail::Adapter.new(x)`.) The audit store is inferred from the adapter you wrap — here, `:active_record` — so there's nothing else to configure.
 
 Capture the acting user per request:
 
@@ -52,11 +52,33 @@ config.middleware.use FlipperTrail::Middleware, resolver: ->(env) { resolve_admi
 
 ## Mongoid
 
+Wrap your Flipper Mongo adapter exactly the same way — the audit store is **inferred** from it (`:mongoid`), so there's nothing else to configure:
+
 ```ruby
-FlipperTrail.configure { |c| c.storage = :mongoid }
+Flipper.configure do |config|
+  config.default do
+    collection = Mongoid.default_client["flipper"]
+    Flipper.new(FlipperTrail.wrap(Flipper::Adapters::Mongo.new(collection)))
+  end
+end
 ```
 
-No migration needed. Indexes are declared on the document.
+No migration needed — audit entries are stored as Mongoid documents (`flipper_trail_entries`) in your default Mongoid database, with indexes declared on the document.
+
+## Where things are stored
+
+flipper_trail has two independent storage concerns:
+
+- **Your flags** live wherever your Flipper adapter puts them — you wrap that adapter with `FlipperTrail.wrap(...)`.
+- **The audit trail** is written to an audit store that **defaults to match the adapter you wrap**: an `ActiveRecord` Flipper adapter → audit via ActiveRecord; a `Mongo` adapter → audit via Mongoid. So you only configure your storage choice once.
+
+Override the audit store when you want them to differ (e.g. flags in Redis, audit in Postgres), or when you wrap an adapter flipper_trail can't infer:
+
+```ruby
+FlipperTrail.configure { |c| c.storage = :active_record } # :active_record | :mongoid | any object responding to #record/#query
+```
+
+If you wrap an adapter flipper_trail can't infer (Redis, Memory, HTTP/Cloud, …) and don't set `config.storage`, it raises a clear error telling you to pick one.
 
 ## Query the trail
 

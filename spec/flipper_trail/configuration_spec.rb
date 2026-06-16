@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 RSpec.describe FlipperTrail::Configuration do
-  it 'defaults storage to :active_record' do
-    expect(described_class.new.storage).to eq(:active_record)
+  it 'defaults storage to :auto' do
+    expect(described_class.new.storage).to eq(:auto)
   end
 
   it 'defaults the system actor to a system hash' do
