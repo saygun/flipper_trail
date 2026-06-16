@@ -28,6 +28,19 @@ module FlipperTrail
       @recorder ||= Recorder.new
     end
 
+    # Wrap a Flipper adapter so every write through it is audited.
+    #
+    # Shorthand for FlipperTrail::Adapter.new(adapter); pass the result to Flipper's config.adapter.
+    #
+    # @param adapter [Object] the real Flipper adapter to decorate
+    # @param recorder [FlipperTrail::Recorder, nil] optional recorder override (mainly for tests)
+    # @return [FlipperTrail::Adapter] the audit decorator to give to +config.adapter+
+    # @example
+    #   Flipper.configure { |c| c.adapter { FlipperTrail.wrap(Flipper::Adapters::ActiveRecord.new) } }
+    def wrap(adapter, recorder: nil)
+      Adapter.new(adapter, recorder: recorder)
+    end
+
     # Configures the gem by yielding the global {Configuration}.
     #
     # @yieldparam config [Configuration] the configuration to mutate

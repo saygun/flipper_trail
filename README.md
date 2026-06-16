@@ -30,9 +30,11 @@ Wrap the decorator around your real Flipper adapter:
 require "flipper/adapters/active_record"
 
 Flipper.configure do |config|
-  config.adapter { FlipperTrail::Adapter.new(Flipper::Adapters::ActiveRecord.new) }
+  config.adapter { FlipperTrail.wrap(Flipper::Adapters::ActiveRecord.new) }
 end
 ```
+
+(`FlipperTrail.wrap(x)` is shorthand for `FlipperTrail::Adapter.new(x)`.)
 
 Capture the acting user per request:
 

@@ -62,4 +62,13 @@ RSpec.describe FlipperTrail::Adapter do
     decorator = described_class.new(Flipper::Adapters::Memory.new)
     expect { decorator.get_all(cache_bust: true) }.not_to raise_error
   end
+
+  it 'wraps an adapter for auditing via FlipperTrail.wrap' do
+    expect(FlipperTrail.wrap(Flipper::Adapters::Memory.new)).to be_a(described_class)
+  end
+
+  it 'audits writes made through a FlipperTrail.wrap-ed adapter' do
+    Flipper.new(FlipperTrail.wrap(Flipper::Adapters::Memory.new)).enable(:wrapped)
+    expect(storage.entries.map(&:feature_name)).to include('wrapped')
+  end
 end

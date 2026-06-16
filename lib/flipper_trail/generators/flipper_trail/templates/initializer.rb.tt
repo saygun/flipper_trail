@@ -14,7 +14,7 @@ end
 #   require "flipper/adapters/active_record"
 #
 #   Flipper.configure do |config|
-#     config.adapter { FlipperTrail::Adapter.new(Flipper::Adapters::ActiveRecord.new) }
+#     config.adapter { FlipperTrail.wrap(Flipper::Adapters::ActiveRecord.new) }
 #   end
 #
 # Capture the acting user per request (e.g. in ApplicationController):

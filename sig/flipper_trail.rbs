@@ -12,6 +12,7 @@ module FlipperTrail
   def self.history: (**untyped) -> Array[Entry]
   def self.current_actor: () -> Actor
   def self.recorder: () -> Recorder
+  def self.wrap: (untyped adapter, ?recorder: untyped) -> Adapter
   def self.reset!: () -> void
 
   class Configuration

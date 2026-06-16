@@ -14,4 +14,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - No-op diff suppression to collapse Flipper's internal double-writes.
 - ActiveRecord and Mongoid storage backends.
 - `FlipperTrail.history` query API.
+- `FlipperTrail.wrap(adapter)` convenience helper for wiring the audit decorator.
 - Rails install generator (migration + initializer).
