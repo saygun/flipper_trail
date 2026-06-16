@@ -1,0 +1,79 @@
+# flipper_trail
+
+An append-only **audit trail for [Flipper](https://github.com/flippercloud/flipper) feature-flag changes** — who changed which flag, when, and the before/after state. A free, MIT-licensed alternative to Flipper Cloud's audit history, built on Flipper's public OSS adapter interface.
+
+> Not affiliated with or endorsed by Flipper or Flipper Cloud. "Flipper" is used only to describe compatibility.
+
+## Install
+
+```ruby
+gem "flipper_trail"
+```
+
+ActiveRecord and Mongoid are supported storage backends; install whichever your app already uses.
+
+## Setup (Rails + ActiveRecord)
+
+```bash
+bin/rails g flipper_trail:install
+bin/rails db:migrate
+```
+
+Wrap the decorator around your real Flipper adapter:
+
+```ruby
+require "flipper/adapters/active_record"
+
+Flipper.configure do |config|
+  config.adapter { FlipperTrail::Adapter.new(Flipper::Adapters::ActiveRecord.new) }
+end
+```
+
+Capture the acting user per request:
+
+```ruby
+class ApplicationController < ActionController::Base
+  before_action { FlipperTrail::Current.actor = current_user }
+end
+```
+
+For a mounted `Flipper::UI`, insert the middleware ahead of the mount so UI toggles are attributed:
+
+```ruby
+config.middleware.use FlipperTrail::Middleware, resolver: ->(env) { resolve_admin(env) }
+```
+
+## Mongoid
+
+```ruby
+FlipperTrail.configure { |c| c.storage = :mongoid }
+```
+
+No migration needed. Indexes are declared on the document.
+
+## Query the trail
+
+```ruby
+FlipperTrail.history(feature: "new_checkout", actor_id: 42, since: 1.week.ago, limit: 100)
+# => newest-first array of entries (feature_name, operation, gate_name, before, after, actor, created_at)
+```
+
+## How it works
+
+`FlipperTrail::Adapter` decorates your Flipper adapter. On each write (`enable`/`disable`/`add`/`remove`/`clear`) it reads gate state before and after, attributes the change to `FlipperTrail::Current.actor` (falling back to a configurable `system` actor), and persists an entry. No-op diffs are suppressed, so Flipper's internal `add`+`enable` double-write collapses to one meaningful entry for existing flags.
+
+## Reliability
+
+Audit writes are isolated from your flag writes. If the audit store is unavailable and `record` raises, the error goes to `config.on_error` (default: logged) and the flag operation still succeeds. Set `config.raise_on_audit_error = true` to fail closed instead.
+
+## Performance
+
+Recording is synchronous on the thread performing the toggle, and each audited write reads gate state before and after (a few extra adapter reads per `Flipper.enable`). Feature toggles are low-frequency admin operations, so this is normally negligible. For high-volume or remote (HTTP/Cloud) flag adapters, supply a custom storage backend (any object responding to `#record`/`#query`) whose `#record` enqueues a background job to move persistence off the request path.
+
+## Privacy & data captured
+
+Each entry stores the actor (`actor_label` commonly holds an email) and the full before/after gate state — which, when a feature is targeted at specific actors or groups, contains those actor/group identifiers. The trail is append-only, so plan retention accordingly (e.g. a TTL index on `created_at` for Mongoid, or a scheduled prune on the `created_at` index for ActiveRecord) and account for it when handling data-erasure requests. A pluggable redaction hook is planned for a future release.
+
+## License
+
+MIT. See `LICENSE.txt`. The audit-log concept is reimplemented clean-room from public documentation; this gem contains no Flipper Cloud code.
