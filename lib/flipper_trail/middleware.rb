@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require "flipper_trail/current"
+require 'flipper_trail/current'
 
 module FlipperTrail
   class Middleware
@@ -20,7 +20,7 @@ module FlipperTrail
     # uses off-request (console/job), so keeping one contract avoids an arity-mismatch crash there.
     def resolve(env)
       if @resolver
-        @resolver.arity == 0 ? @resolver.call : @resolver.call(env)
+        @resolver.arity.zero? ? @resolver.call : @resolver.call(env)
       else
         FlipperTrail.configuration.actor_resolver&.call
       end

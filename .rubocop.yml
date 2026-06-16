@@ -1,0 +1,49 @@
+require:
+  - rubocop-rspec
+  - rubocop-performance
+  - rubocop-rake
+
+AllCops:
+  TargetRubyVersion: 3.1
+  NewCops: enable
+  Exclude:
+    - "vendor/**/*"
+    - "bin/**/*"
+
+# This gem intentionally declares its development dependencies in the gemspec.
+Gemspec/DevelopmentDependencies:
+  Enabled: false
+
+# Small, self-describing classes; documentation lives in the README.
+Style/Documentation:
+  Enabled: false
+
+# Spec files and the gemspec legitimately use long blocks.
+Metrics/BlockLength:
+  Exclude:
+    - "spec/**/*"
+    - "*.gemspec"
+
+# Storage backends and the recorder build a record by mapping flat attributes;
+# these methods exceed the default by a line or two and read fine as-is.
+Metrics/MethodLength:
+  Max: 15
+
+# The ActiveRecord query method chains four optional `where` clauses.
+Metrics/AbcSize:
+  Max: 19
+  Exclude:
+    - "spec/support/**/*"
+
+# Test doubles under spec/support mirror the real storage query interface
+# (a chain of optional filters), which trips the complexity cops by design.
+Metrics/CyclomaticComplexity:
+  Exclude:
+    - "spec/support/**/*"
+Metrics/PerceivedComplexity:
+  Exclude:
+    - "spec/support/**/*"
+
+# A handful of examples need a couple extra lines of arranging.
+RSpec/ExampleLength:
+  Max: 8

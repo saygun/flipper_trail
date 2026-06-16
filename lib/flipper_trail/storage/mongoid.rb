@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-require "mongoid"
-require "flipper_trail/entry"
-require "flipper_trail/actor"
+require 'mongoid'
+require 'flipper_trail/entry'
+require 'flipper_trail/actor'
 
 module FlipperTrail
   module Storage
@@ -10,7 +10,7 @@ module FlipperTrail
       class Entry
         include ::Mongoid::Document
 
-        store_in collection: "flipper_trail_entries"
+        store_in collection: 'flipper_trail_entries'
 
         field :feature_name, type: String
         field :operation, type: String
@@ -46,7 +46,8 @@ module FlipperTrail
         scope = scope.where(actor_id: actor_id.to_s) if actor_id
         scope = scope.gte(created_at: since) if since
         scope = scope.lte(created_at: until_time) if until_time
-        # _id DESC is a deterministic tiebreaker (BSON ObjectId is creation-ordered) so equal-timestamp bursts stay newest-first.
+        # _id DESC is a deterministic tiebreaker (BSON ObjectId is creation-ordered)
+        # so equal-timestamp bursts stay newest-first.
         scope.order_by(created_at: :desc, _id: :desc).limit(limit).map { |doc| to_entry(doc) }
       end
 

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-require "flipper_trail/actor"
-require "flipper_trail/entry"
+require 'flipper_trail/actor'
+require 'flipper_trail/entry'
 
 module FlipperTrail
   class Recorder
@@ -34,7 +34,7 @@ module FlipperTrail
     # Swallow + route to on_error by default; opt into fail-closed via raise_on_audit_error.
     def persist(entry)
       config.storage_backend.record(entry)
-    rescue => e
+    rescue StandardError => e
       raise if config.raise_on_audit_error
 
       handler = config.on_error

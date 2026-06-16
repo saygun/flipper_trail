@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-require "set"
-require "flipper"
+require 'set'
+require 'flipper'
 
 module FlipperTrail
   class Adapter

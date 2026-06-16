@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require "active_record"
+require 'active_record'
 
 module FlipperTrail
   module Test
@@ -10,7 +10,7 @@ module FlipperTrail
       return if ActiveRecord::Base.connected? &&
                 ActiveRecord::Base.connection.table_exists?(:flipper_trail_entries)
 
-      ActiveRecord::Base.establish_connection(adapter: "sqlite3", database: ":memory:")
+      ActiveRecord::Base.establish_connection(adapter: 'sqlite3', database: ':memory:')
       ActiveRecord::Base.connection.create_table :flipper_trail_entries do |t|
         t.string :feature_name, null: false
         t.string :operation, null: false

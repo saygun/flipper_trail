@@ -1,14 +1,14 @@
 # frozen_string_literal: true
 
-require "active_record"
-require "flipper_trail/entry"
-require "flipper_trail/actor"
+require 'active_record'
+require 'flipper_trail/entry'
+require 'flipper_trail/actor'
 
 module FlipperTrail
   module Storage
     class ActiveRecord
       class Entry < ::ActiveRecord::Base
-        self.table_name = "flipper_trail_entries"
+        self.table_name = 'flipper_trail_entries'
       end
 
       def record(entry)
