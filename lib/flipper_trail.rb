@@ -22,6 +22,20 @@ module FlipperTrail
       yield configuration
     end
 
+    def history(**filters)
+      configuration.storage_backend.query(
+        feature: filters[:feature],
+        actor_id: filters[:actor_id],
+        since: filters[:since],
+        until_time: filters[:until],
+        limit: filters[:limit] || 100
+      )
+    end
+
+    def current_actor
+      recorder.current_actor
+    end
+
     def reset!
       @configuration = nil
       @recorder = nil
