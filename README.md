@@ -1,5 +1,10 @@
 # flipper_trail
 
+[![CI](https://github.com/saygunicyuz/flipper_trail/actions/workflows/ci.yml/badge.svg)](https://github.com/saygunicyuz/flipper_trail/actions/workflows/ci.yml)
+[![Gem Version](https://img.shields.io/gem/v/flipper_trail.svg)](https://rubygems.org/gems/flipper_trail)
+[![Downloads](https://img.shields.io/gem/dt/flipper_trail.svg)](https://rubygems.org/gems/flipper_trail)
+[![License: MIT](https://img.shields.io/github/license/saygunicyuz/flipper_trail.svg)](LICENSE.txt)
+
 An append-only **audit trail for [Flipper](https://github.com/flippercloud/flipper) feature-flag changes** — who changed which flag, when, and the before/after state. A free, MIT-licensed alternative to Flipper Cloud's audit history, built on Flipper's public OSS adapter interface.
 
 > Not affiliated with or endorsed by Flipper or Flipper Cloud. "Flipper" is used only to describe compatibility.
@@ -74,6 +79,29 @@ Recording is synchronous on the thread performing the toggle, and each audited w
 
 Each entry stores the actor (`actor_label` commonly holds an email) and the full before/after gate state — which, when a feature is targeted at specific actors or groups, contains those actor/group identifiers. The trail is append-only, so plan retention accordingly (e.g. a TTL index on `created_at` for Mongoid, or a scheduled prune on the `created_at` index for ActiveRecord) and account for it when handling data-erasure requests. A pluggable redaction hook is planned for a future release.
 
+## Compatibility
+
+- **Ruby** >= 3.1.
+- **Runtime dependencies:** `activesupport` >= 6.1 and `flipper` >= 1.0.
+- **Optional, host-provided backends:** `activerecord` >= 6.1 and `mongoid` >= 8.0. These are *not* runtime dependencies — your application supplies whichever ORM it already uses, and you pick the matching storage backend.
+
+## Development
+
+```bash
+git clone https://github.com/saygunicyuz/flipper_trail.git
+cd flipper_trail
+bin/setup            # installs dependencies into vendor/bundle
+bundle exec rake     # runs the spec suite + RuboCop (the full gate)
+```
+
+The default `bundle exec rspec` run uses an in-memory SQLite database. The Mongoid suite (`MONGOID=1 bundle exec rspec`) requires a running `mongod` reachable at `127.0.0.1:27017`.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full contributor guide.
+
 ## License
 
 MIT. See `LICENSE.txt`. The audit-log concept is reimplemented clean-room from public documentation; this gem contains no Flipper Cloud code.
+
+---
+
+[Code of Conduct](CODE_OF_CONDUCT.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
