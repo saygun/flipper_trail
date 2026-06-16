@@ -1,0 +1,67 @@
+# RBS type signatures for the public API of FlipperTrail.
+#
+# Only the public surface is described here. Everything that touches an external
+# library (flipper, activerecord, mongoid, rack env, ActiveSupport::CurrentAttributes)
+# is intentionally left as `untyped` — we do not chase typing the dependency surface.
+
+module FlipperTrail
+  VERSION: String
+
+  def self.configure: () { (Configuration) -> void } -> void
+  def self.configuration: () -> Configuration
+  def self.history: (**untyped) -> Array[Entry]
+  def self.current_actor: () -> Actor
+  def self.recorder: () -> Recorder
+  def self.reset!: () -> void
+
+  class Configuration
+    attr_accessor storage: untyped
+    attr_accessor actor_resolver: untyped
+    attr_accessor system_actor: untyped
+    attr_accessor ignored_features: untyped
+    attr_accessor on_error: untyped
+    attr_accessor raise_on_audit_error: bool
+
+    def initialize: () -> void
+    def storage_backend: () -> untyped
+  end
+
+  class Entry
+    attr_reader feature_name: untyped
+    attr_reader operation: untyped
+    attr_reader gate_name: untyped
+    attr_reader before: untyped
+    attr_reader after: untyped
+    attr_reader actor: untyped
+    attr_reader created_at: untyped
+
+    def changed?: () -> bool
+  end
+
+  class Actor
+    attr_reader type: untyped
+    attr_reader id: String?
+    attr_reader label: untyped
+
+    def initialize: (type: untyped, id: untyped, label: untyped) -> void
+    def self.wrap: (untyped) -> Actor?
+    def to_h: () -> Hash[Symbol, untyped]
+  end
+
+  class Current
+  end
+
+  class Adapter
+    def initialize: (untyped, ?recorder: untyped) -> void
+  end
+
+  class Middleware
+    def initialize: (untyped, ?resolver: untyped) -> void
+    def call: (untyped) -> untyped
+  end
+
+  class Recorder
+    def record: (**untyped) -> untyped
+    def current_actor: () -> Actor
+  end
+end
