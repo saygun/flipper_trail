@@ -3,6 +3,7 @@
 /pkg/
 /tmp/
 /docs/
+/coverage/
 *.gem
 Gemfile.lock
 .DS_Store
