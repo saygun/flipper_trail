@@ -5,11 +5,16 @@ require "flipper_trail/configuration"
 require "flipper_trail/current"
 require "flipper_trail/actor"
 require "flipper_trail/entry"
+require "flipper_trail/recorder"
 
 module FlipperTrail
   class << self
     def configuration
       @configuration ||= Configuration.new
+    end
+
+    def recorder
+      @recorder ||= Recorder.new
     end
 
     def configure
