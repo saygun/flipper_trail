@@ -1,9 +1,9 @@
 # flipper_trail
 
-[![CI](https://github.com/saygunicyuz/flipper_trail/actions/workflows/ci.yml/badge.svg)](https://github.com/saygunicyuz/flipper_trail/actions/workflows/ci.yml)
+[![CI](https://github.com/saygun/flipper_trail/actions/workflows/ci.yml/badge.svg)](https://github.com/saygun/flipper_trail/actions/workflows/ci.yml)
 [![Gem Version](https://img.shields.io/gem/v/flipper_trail.svg)](https://rubygems.org/gems/flipper_trail)
 [![Downloads](https://img.shields.io/gem/dt/flipper_trail.svg)](https://rubygems.org/gems/flipper_trail)
-[![License: MIT](https://img.shields.io/github/license/saygunicyuz/flipper_trail.svg)](LICENSE.txt)
+[![License: MIT](https://img.shields.io/github/license/saygun/flipper_trail.svg)](LICENSE.txt)
 
 An append-only **audit trail for [Flipper](https://github.com/flippercloud/flipper) feature-flag changes** — who changed which flag, when, and the before/after state. A free, MIT-licensed alternative to Flipper Cloud's audit history, built on Flipper's public OSS adapter interface.
 
@@ -120,7 +120,7 @@ Each entry stores the actor (`actor_label` commonly holds an email) and the full
 ## Development
 
 ```bash
-git clone https://github.com/saygunicyuz/flipper_trail.git
+git clone https://github.com/saygun/flipper_trail.git
 cd flipper_trail
 bin/setup            # installs dependencies into vendor/bundle
 bundle exec rake     # runs the spec suite + RuboCop (the full gate)

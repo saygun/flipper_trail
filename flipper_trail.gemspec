@@ -12,7 +12,7 @@ Gem::Specification.new do |spec|
                      'changes via an adapter decorator: the acting user, the operation, and the ' \
                      'before/after state. Storage backends for ActiveRecord and Mongoid. ' \
                      'Not affiliated with Flipper or Flipper Cloud.'
-  spec.homepage    = 'https://github.com/saygunicyuz/flipper_trail'
+  spec.homepage    = 'https://github.com/saygun/flipper_trail'
   spec.license     = 'MIT'
   spec.required_ruby_version = '>= 3.1'
 
