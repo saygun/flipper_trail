@@ -27,6 +27,11 @@ if ENV["MONGOID"]
       expect(backend.query(feature: "search").first.feature_name).to eq("search")
     end
 
+    it "round-trips the before/after state" do
+      backend.record(entry)
+      expect(backend.query(feature: "search").first.after).to eq("boolean" => "true")
+    end
+
     it "filters by actor id" do
       backend.record(entry)
       expect(backend.query(actor_id: "42").size).to eq(1)
