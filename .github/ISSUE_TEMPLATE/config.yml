@@ -1,0 +1,7 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Flipper (upstream) issues
+    url: https://github.com/flippercloud/flipper
+    about: >-
+      This tracker is for the flipper_trail gem only. For bugs or questions about
+      Flipper itself, please open an issue on the Flipper repository.

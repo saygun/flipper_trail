@@ -1,0 +1,84 @@
+name: Bug report
+description: Report a problem with flipper_trail.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a bug report. This tracker is for the
+        **flipper_trail** gem only. For issues with Flipper itself, please use the
+        [Flipper repository](https://github.com/flippercloud/flipper) instead.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug, including what you expected to happen.
+      placeholder: Tell us what you see, and what you expected to see.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps (or a code snippet) that reproduce the problem.
+      placeholder: |
+        1. Configure FlipperTrail::Adapter.new(...)
+        2. Enable a feature
+        3. ...
+    validations:
+      required: true
+
+  - type: input
+    id: flipper-trail-version
+    attributes:
+      label: flipper_trail version
+      placeholder: e.g. 0.1.0
+    validations:
+      required: true
+
+  - type: input
+    id: ruby-version
+    attributes:
+      label: Ruby version
+      description: Output of `ruby -v`.
+      placeholder: e.g. 3.4.1
+    validations:
+      required: true
+
+  - type: input
+    id: flipper-version
+    attributes:
+      label: Flipper version
+      placeholder: e.g. 1.3.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: storage-backend
+    attributes:
+      label: Storage backend
+      description: Which flipper_trail storage backend are you using?
+      options:
+        - ActiveRecord
+        - Mongoid
+    validations:
+      required: true
+
+  - type: input
+    id: decorated-adapter
+    attributes:
+      label: Real adapter being decorated
+      description: The actual Flipper adapter wrapped by FlipperTrail::Adapter.
+      placeholder: e.g. Flipper::Adapters::ActiveRecord, Flipper::Adapters::Memory
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Logs, backtraces, or other context. Optional.
+    validations:
+      required: false

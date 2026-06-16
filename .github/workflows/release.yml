@@ -1,0 +1,31 @@
+name: Release
+
+# Publishes the gem to RubyGems via Trusted Publishing (OIDC) — no API key.
+#
+# ONE-TIME PREREQUISITE: before the first tag push, register a (pending)
+# Trusted Publisher on rubygems.org for this repository and the workflow
+# filename `release.yml`:
+#   https://rubygems.org/gems/flipper_trail/trusted_publishers  (or the
+#   "Create a pending publisher" flow if the gem does not yet exist).
+# The GitHub `release` environment used below should also exist on the repo.
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      id-token: write
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ruby
+          bundler-cache: true
+      - uses: rubygems/release-gem@v1
