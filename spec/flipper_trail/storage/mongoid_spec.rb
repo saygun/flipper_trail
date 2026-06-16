@@ -42,5 +42,11 @@ if ENV['MONGOID']
       backend.record(FlipperTrail::Entry.new(**entry.to_h, operation: :disable, created_at: Time.now + 1))
       expect(backend.query(feature: 'search').first.operation).to eq(:disable)
     end
+
+    it 'builds the declared indexes via create_indexes' do
+      described_class::Entry.create_indexes
+      keys = described_class::Entry.collection.indexes.map { |index| index['key'] }
+      expect(keys).to include({ 'feature_name' => 1, 'created_at' => -1 }, { 'actor_id' => 1, 'created_at' => -1 })
+    end
   end
 end

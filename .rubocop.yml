@@ -26,8 +26,11 @@ Metrics/BlockLength:
 
 # Storage backends and the recorder build a record by mapping flat attributes;
 # these methods exceed the default by a line or two and read fine as-is.
+# The spec/support helpers mirror the shipped schema (columns + indexes) inline.
 Metrics/MethodLength:
   Max: 15
+  Exclude:
+    - "spec/support/**/*"
 
 # The ActiveRecord query method chains four optional `where` clauses.
 Metrics/AbcSize:

@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Audit store is now inferred from the wrapped Flipper adapter (`ActiveRecord` → `:active_record`, `Mongo` → `:mongoid`); `config.storage` is an optional override (previously required for non-ActiveRecord apps). Wrapping an un-inferable adapter without setting `config.storage` raises a clear error.
+- Added an `actor_id`/`created_at` index to both storage backends (the `history(actor_id:)` filter was previously unindexed). Documented that Mongoid audit indexes must be built once via `create_indexes` (declaration does not auto-create them).
 
 ### Added
 

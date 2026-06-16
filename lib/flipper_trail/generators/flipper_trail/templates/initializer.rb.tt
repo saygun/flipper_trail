@@ -2,6 +2,8 @@
 
 FlipperTrail.configure do |config|
   # config.storage = :active_record # optional — inferred from the Flipper adapter you wrap; set to override
+  # Mongoid users: indexes are declared on the audit document but not auto-built. Create them once:
+  #   bin/rails runner 'require "flipper_trail/storage/mongoid"; FlipperTrail::Storage::Mongoid::Entry.create_indexes'
   # config.actor_resolver       = -> { Current.user } # MUST be zero-arity (runs off-request too)
   # config.system_actor         = { type: "system", id: nil, label: "system" }
   # config.ignored_features     = []

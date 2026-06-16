@@ -24,6 +24,7 @@ module FlipperTrail
 
         index({ feature_name: 1, created_at: -1 })
         index({ created_at: -1 })
+        index({ actor_id: 1, created_at: -1 })
       end
 
       def record(entry)

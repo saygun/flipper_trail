@@ -63,7 +63,15 @@ Flipper.configure do |config|
 end
 ```
 
-No migration needed — audit entries are stored as Mongoid documents (`flipper_trail_entries`) in your default Mongoid database, with indexes declared on the document.
+No migration needed — audit entries are stored as Mongoid documents (`flipper_trail_entries`) in your default Mongoid database.
+
+Mongoid **declares** the indexes on the document but does not build them automatically. Create them once (e.g. in a deploy or seed step):
+
+```bash
+bin/rails runner 'require "flipper_trail/storage/mongoid"; FlipperTrail::Storage::Mongoid::Entry.create_indexes'
+```
+
+(If you `require "flipper_trail/storage/mongoid"` in your initializer, the standard `bin/rails db:mongoid:create_indexes` will include the audit collection too.)
 
 ## Where things are stored
 

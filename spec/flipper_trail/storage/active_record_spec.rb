@@ -44,4 +44,9 @@ RSpec.describe FlipperTrail::Storage::ActiveRecord do
     backend.record(FlipperTrail::Entry.new(**entry.to_h, operation: :disable, created_at: Time.now + 1))
     expect(backend.query(feature: 'search').first.operation).to eq(:disable)
   end
+
+  it 'indexes the columns the history query filters and orders on' do
+    columns = ActiveRecord::Base.connection.indexes(:flipper_trail_entries).map(&:columns)
+    expect(columns).to include(%w[feature_name created_at], %w[created_at], %w[actor_id created_at])
+  end
 end

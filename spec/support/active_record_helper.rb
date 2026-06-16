@@ -21,6 +21,10 @@ module FlipperTrail
         t.string :actor_id
         t.string :actor_label
         t.datetime :created_at, null: false
+
+        t.index %i[feature_name created_at]
+        t.index :created_at
+        t.index %i[actor_id created_at]
       end
     end
   end
